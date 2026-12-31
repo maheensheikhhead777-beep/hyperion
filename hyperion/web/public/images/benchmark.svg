@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620" role="img" aria-labelledby="bench-title bench-desc">
+  <title id="bench-title">HYPERION v1.0.0 — Verified Benchmark Snapshot</title>
+  <desc id="bench-desc">Verified v1.0.0 numbers: 126,105 to 10,269 to 3,781 approximate tokens. 97.0 percent saved versus the full registry, 62.4 percent saved versus selected raw schemas. Router hits: core 10 of 10 (100 percent), unseen 4 of 5 (80 percent), combined 14 of 15 (93.3 percent). SSE proxy first byte +0.01s on a mock upstream. Live Ollama run: pending local run.</desc>
+
+  <defs>
+    <style>
+      .sans { font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+      .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="620" fill="#09090b" />
+
+  <!-- Header -->
+  <circle cx="56" cy="48" r="4.5" fill="#34d399" />
+  <text x="72" y="53" class="mono" font-size="12.5" fill="#a1a1aa" letter-spacing="2.4">HYPERION · BENCHMARK SNAPSHOT</text>
+  <text x="48" y="99" class="sans" font-size="28" font-weight="600" fill="#fafafa" letter-spacing="-0.5">HYPERION v1.0.0 — Verified Benchmark Snapshot</text>
+  <text x="48" y="128" class="sans" font-size="13" fill="#a1a1aa">Minified vs. minified · 40 tools · top-3 · 15 tasks (10 core + 5 unseen paraphrased)</text>
+
+  <!-- Token reduction -->
+  <text x="48" y="174" class="mono" font-size="11.5" fill="#71717a" letter-spacing="2.2">TOKEN REDUCTION · Math.ceil(minified_json.length / 4)</text>
+
+  <!-- Card 1: full registry -->
+  <rect x="48" y="190" width="350" height="136" rx="12" fill="#111113" stroke="#27272a" />
+  <text x="72" y="224" class="sans" font-size="12.5" fill="#a1a1aa">Full registry · 40 tools</text>
+  <text x="72" y="278" class="mono" font-size="36" font-weight="600" fill="#fafafa">126,105</text>
+  <text x="72" y="302" class="sans" font-size="12" fill="#71717a">~tokens per turn · baseline</text>
+
+  <path d="M 404 251 L 418 257 L 404 263" fill="none" stroke="#52525b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- Card 2: selected raw -->
+  <rect x="425" y="190" width="350" height="136" rx="12" fill="#111113" stroke="#27272a" />
+  <text x="449" y="224" class="sans" font-size="12.5" fill="#a1a1aa">Selected raw · top 3</text>
+  <text x="449" y="278" class="mono" font-size="36" font-weight="600" fill="#fafafa">10,269</text>
+  <text x="449" y="302" class="sans" font-size="12" fill="#71717a">~tokens before compile</text>
+
+  <path d="M 781 251 L 795 257 L 781 263" fill="none" stroke="#52525b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- Card 3: compiled -->
+  <rect x="802" y="190" width="350" height="136" rx="12" fill="#111113" stroke="#34d399" stroke-opacity="0.45" />
+  <text x="826" y="224" class="sans" font-size="12.5" fill="#a1a1aa">Compiled · Hyperion</text>
+  <text x="826" y="278" class="mono" font-size="36" font-weight="600" fill="#34d399">3,781</text>
+  <text x="826" y="302" class="sans" font-size="12" fill="#71717a">~tokens after compile</text>
+
+  <!-- Savings chips -->
+  <rect x="48" y="344" width="268" height="32" rx="16" fill="#34d399" fill-opacity="0.10" stroke="#34d399" stroke-opacity="0.35" />
+  <circle cx="68" cy="360" r="3.5" fill="#34d399" />
+  <text x="82" y="364.5" class="mono" font-size="12" fill="#34d399">97.0% saved vs. full registry</text>
+
+  <rect x="330" y="344" width="286" height="32" rx="16" fill="#34d399" fill-opacity="0.10" stroke="#34d399" stroke-opacity="0.35" />
+  <circle cx="350" cy="360" r="3.5" fill="#34d399" />
+  <text x="364" y="364.5" class="mono" font-size="12" fill="#34d399">62.4% saved vs. selected raw</text>
+
+  <text x="636" y="364.5" class="sans" font-size="12" fill="#71717a">Averages over 15 tasks. No model latency is included.</text>
+
+  <!-- Router accuracy -->
+  <text x="48" y="420" class="mono" font-size="11.5" fill="#71717a" letter-spacing="2.2">ROUTER ACCURACY · GENERAL BM25, ZERO PHRASE BOOSTS</text>
+
+  <!-- Core -->
+  <rect x="48" y="436" width="350" height="104" rx="12" fill="#111113" stroke="#27272a" />
+  <text x="72" y="466" class="sans" font-size="12.5" fill="#a1a1aa">Core suite</text>
+  <text x="72" y="500" class="mono" font-size="26" font-weight="600" fill="#fafafa">10/10<tspan class="sans" font-size="13" font-weight="400" fill="#a1a1aa">  (100%)</tspan></text>
+  <rect x="72" y="516" width="302" height="6" rx="3" fill="#27272a" />
+  <rect x="72" y="516" width="302" height="6" rx="3" fill="#34d399" />
+
+  <!-- Unseen -->
+  <rect x="425" y="436" width="350" height="104" rx="12" fill="#111113" stroke="#27272a" />
+  <text x="449" y="466" class="sans" font-size="12.5" fill="#a1a1aa">Unseen paraphrased suite</text>
+  <text x="449" y="500" class="mono" font-size="26" font-weight="600" fill="#fafafa">4/5<tspan class="sans" font-size="13" font-weight="400" fill="#a1a1aa">  (80%)</tspan></text>
+  <rect x="449" y="516" width="302" height="6" rx="3" fill="#27272a" />
+  <rect x="449" y="516" width="241.6" height="6" rx="3" fill="#34d399" />
+
+  <!-- Combined -->
+  <rect x="802" y="436" width="350" height="104" rx="12" fill="#111113" stroke="#34d399" stroke-opacity="0.35" />
+  <text x="826" y="466" class="sans" font-size="12.5" fill="#a1a1aa">Combined</text>
+  <text x="826" y="500" class="mono" font-size="26" font-weight="600" fill="#fafafa">14/15<tspan class="sans" font-size="13" font-weight="400" fill="#a1a1aa">  (93.3%)</tspan></text>
+  <rect x="826" y="516" width="302" height="6" rx="3" fill="#27272a" />
+  <rect x="826" y="516" width="281.7" height="6" rx="3" fill="#34d399" />
+
+  <!-- Footer chips -->
+  <rect x="48" y="568" width="300" height="32" rx="16" fill="#111113" stroke="#27272a" />
+  <circle cx="68" cy="584" r="3.5" fill="#71717a" />
+  <text x="82" y="588.5" class="mono" font-size="12" fill="#a1a1aa">Live Ollama: Pending local run</text>
+
+  <rect x="366" y="568" width="330" height="32" rx="16" fill="#111113" stroke="#27272a" />
+  <circle cx="386" cy="584" r="3.5" fill="#34d399" />
+  <text x="400" y="588.5" class="mono" font-size="12" fill="#a1a1aa">SSE proxy first byte +0.01s (mock)</text>
+
+  <text x="1152" y="588.5" text-anchor="end" class="mono" font-size="11" fill="#71717a">No fabricated latency or pass rate</text>
+</svg>

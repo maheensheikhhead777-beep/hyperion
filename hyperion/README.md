@@ -1,5 +1,9 @@
 # HYPERION v1.0 — The Small-Model Tool Compiler
 
+![How Hyperion Works With Ollama / llama.cpp](web/public/images/architecture.svg)
+
+![HYPERION v1.0.0 — Verified Benchmark Snapshot](web/public/images/benchmark.svg)
+
 > *"The model isn't the bottleneck, the interface is."*
 
 Hyperion is **not** a standalone AI agent framework competing with Hermes, Cline, or OpenCode. It is a lightweight **Tool Compiler** that sits between bloated tool registries (MCP / OpenAI tool arrays) and small local LLMs (**Ollama / `llama.cpp`**), cutting 40+ schemas down to the top 1–3 compact strict tools per turn.
