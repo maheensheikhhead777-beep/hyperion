@@ -1,0 +1,363 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-30T15:27:32Z",
+  "token_estimator": "Math.ceil(len(minified_json) / 4) \u2014 apples-to-apples minified raw vs minified compiled (with 8-word hint + 1 example)",
+  "max_tools": 3,
+  "registry_tool_count": 40,
+  "task_count": 15,
+  "totals": {
+    "total_registry_raw_tokens": 126105,
+    "total_selected_raw_tokens": 10269,
+    "total_compiled_tokens": 3781,
+    "avg_reduction_vs_registry_pct": 97.0,
+    "avg_reduction_vs_selected_pct": 62.4,
+    "router_hit_count": 14,
+    "router_hit_rate_pct": 93.3,
+    "core_hit_count": "10/10",
+    "unseen_hit_count": "4/5",
+    "live_ollama": null
+  },
+  "tasks": [
+    {
+      "id": "core_01",
+      "split": "core",
+      "prompt": "Find TODO comments in src/ and save a summary file",
+      "expected_tools": [
+        "search_grep",
+        "fs_write_file"
+      ],
+      "selected_tools": [
+        "search_grep",
+        "fs_write_file",
+        "notes_create"
+      ],
+      "router_hit": true,
+      "hit_rank": 1,
+      "registry_raw_tokens": 8407,
+      "selected_raw_tokens": 896,
+      "compiled_tokens": 306,
+      "reduction_vs_registry_pct": 96.4,
+      "reduction_vs_selected_pct": 65.8,
+      "live_raw": null,
+      "live_hyperion": null
+    },
+    {
+      "id": "core_02",
+      "split": "core",
+      "prompt": "Read lines 1 to 60 of src/compiler/router.ts",
+      "expected_tools": [
+        "fs_read_file"
+      ],
+      "selected_tools": [
+        "fs_read_file",
+        "search_grep",
+        "notes_read"
+      ],
+      "router_hit": true,
+      "hit_rank": 1,
+      "registry_raw_tokens": 8407,
+      "selected_raw_tokens": 810,
+      "compiled_tokens": 254,
+      "reduction_vs_registry_pct": 97.0,
+      "reduction_vs_selected_pct": 68.6,
+      "live_raw": null,
+      "live_hyperion": null
+    },
+    {
+      "id": "core_03",
+      "split": "core",
+      "prompt": "Edit src/config.ts to replace MAX_TOOLS = 5 with MAX_TOOLS = 3",
+      "expected_tools": [
+        "fs_patch_file"
+      ],
+      "selected_tools": [
+        "fs_patch_file",
+        "fs_read_file",
+        "search_grep"
+      ],
+      "router_hit": true,
+      "hit_rank": 1,
+      "registry_raw_tokens": 8407,
+      "selected_raw_tokens": 949,
+      "compiled_tokens": 288,
+      "reduction_vs_registry_pct": 96.6,
+      "reduction_vs_selected_pct": 69.7,
+      "live_raw": null,
+      "live_hyperion": null
+    },
+    {
+      "id": "core_04",
+      "split": "core",
+      "prompt": "Check git diff before committing my staged changes",
+      "expected_tools": [
+        "git_diff",
+        "git_status"
+      ],
+      "selected_tools": [
+        "git_diff",
+        "git_commit",
+        "git_status"
+      ],
+      "router_hit": true,
+      "hit_rank": 1,
+      "registry_raw_tokens": 8407,
+      "selected_raw_tokens": 729,
+      "compiled_tokens": 228,
+      "reduction_vs_registry_pct": 97.3,
+      "reduction_vs_selected_pct": 68.7,
+      "live_raw": null,
+      "live_hyperion": null
+    },
+    {
+      "id": "core_05",
+      "split": "core",
+      "prompt": "Delete temp cache folder with shell command",
+      "expected_tools": [
+        "shell_exec",
+        "fs_delete_file"
+      ],
+      "selected_tools": [
+        "shell_exec",
+        "fs_delete_file",
+        "email_delete_thread"
+      ],
+      "router_hit": true,
+      "hit_rank": 1,
+      "registry_raw_tokens": 8407,
+      "selected_raw_tokens": 660,
+      "compiled_tokens": 227,
+      "reduction_vs_registry_pct": 97.3,
+      "reduction_vs_selected_pct": 65.6,
+      "live_raw": null,
+      "live_hyperion": null
+    },
+    {
+      "id": "core_06",
+      "split": "core",
+      "prompt": "Search web for SQLite WAL mode notes",
+      "expected_tools": [
+        "web_search",
+        "web_fetch_page"
+      ],
+      "selected_tools": [
+        "web_search",
+        "notes_search",
+        "web_summarize_url"
+      ],
+      "router_hit": true,
+      "hit_rank": 1,
+      "registry_raw_tokens": 8407,
+      "selected_raw_tokens": 613,
+      "compiled_tokens": 240,
+      "reduction_vs_registry_pct": 97.1,
+      "reduction_vs_selected_pct": 60.8,
+      "live_raw": null,
+      "live_hyperion": null
+    },
+    {
+      "id": "core_07",
+      "split": "core",
+      "prompt": "Create a backup note of my config in markdown vault",
+      "expected_tools": [
+        "notes_create"
+      ],
+      "selected_tools": [
+        "notes_create",
+        "notes_read",
+        "fs_write_file"
+      ],
+      "router_hit": true,
+      "hit_rank": 1,
+      "registry_raw_tokens": 8407,
+      "selected_raw_tokens": 705,
+      "compiled_tokens": 283,
+      "reduction_vs_registry_pct": 96.6,
+      "reduction_vs_selected_pct": 59.9,
+      "live_raw": null,
+      "live_hyperion": null
+    },
+    {
+      "id": "core_08",
+      "split": "core",
+      "prompt": "Query database table jobs using read-only SQL select",
+      "expected_tools": [
+        "db_query_select",
+        "db_list_tables"
+      ],
+      "selected_tools": [
+        "db_query_select",
+        "db_execute_write",
+        "db_describe_table"
+      ],
+      "router_hit": true,
+      "hit_rank": 1,
+      "registry_raw_tokens": 8407,
+      "selected_raw_tokens": 554,
+      "compiled_tokens": 253,
+      "reduction_vs_registry_pct": 97.0,
+      "reduction_vs_selected_pct": 54.3,
+      "live_raw": null,
+      "live_hyperion": null
+    },
+    {
+      "id": "core_09",
+      "split": "core",
+      "prompt": "Send status email to Alex about the compiler prototype",
+      "expected_tools": [
+        "email_send"
+      ],
+      "selected_tools": [
+        "email_send",
+        "email_draft_create",
+        "email_delete_thread"
+      ],
+      "router_hit": true,
+      "hit_rank": 1,
+      "registry_raw_tokens": 8407,
+      "selected_raw_tokens": 569,
+      "compiled_tokens": 294,
+      "reduction_vs_registry_pct": 96.5,
+      "reduction_vs_selected_pct": 48.3,
+      "live_raw": null,
+      "live_hyperion": null
+    },
+    {
+      "id": "core_10",
+      "split": "core",
+      "prompt": "Check local CPU, memory RAM, and Ollama processes",
+      "expected_tools": [
+        "sys_get_metrics",
+        "sys_list_processes"
+      ],
+      "selected_tools": [
+        "sys_list_processes",
+        "sys_get_metrics",
+        "shell_kill_process"
+      ],
+      "router_hit": true,
+      "hit_rank": 1,
+      "registry_raw_tokens": 8407,
+      "selected_raw_tokens": 495,
+      "compiled_tokens": 219,
+      "reduction_vs_registry_pct": 97.4,
+      "reduction_vs_selected_pct": 55.8,
+      "live_raw": null,
+      "live_hyperion": null
+    },
+    {
+      "id": "unseen_01",
+      "split": "unseen",
+      "prompt": "Look through the codebase for deprecated warnings",
+      "expected_tools": [
+        "search_grep",
+        "search_files"
+      ],
+      "selected_tools": [
+        "email_search_inbox",
+        "fs_read_file",
+        "notes_read"
+      ],
+      "router_hit": false,
+      "hit_rank": null,
+      "registry_raw_tokens": 8407,
+      "selected_raw_tokens": 651,
+      "compiled_tokens": 242,
+      "reduction_vs_registry_pct": 97.1,
+      "reduction_vs_selected_pct": 62.8,
+      "live_raw": null,
+      "live_hyperion": null
+    },
+    {
+      "id": "unseen_02",
+      "split": "unseen",
+      "prompt": "Open package.json so I can inspect the scripts section",
+      "expected_tools": [
+        "fs_read_file"
+      ],
+      "selected_tools": [
+        "fs_read_file",
+        "shell_install_pkg",
+        "notes_read"
+      ],
+      "router_hit": true,
+      "hit_rank": 1,
+      "registry_raw_tokens": 8407,
+      "selected_raw_tokens": 679,
+      "compiled_tokens": 258,
+      "reduction_vs_registry_pct": 96.9,
+      "reduction_vs_selected_pct": 62.0,
+      "live_raw": null,
+      "live_hyperion": null
+    },
+    {
+      "id": "unseen_03",
+      "split": "unseen",
+      "prompt": "Show me what changed in the repo since last commit",
+      "expected_tools": [
+        "git_diff",
+        "git_status",
+        "git_log"
+      ],
+      "selected_tools": [
+        "git_status",
+        "git_diff",
+        "git_commit"
+      ],
+      "router_hit": true,
+      "hit_rank": 1,
+      "registry_raw_tokens": 8407,
+      "selected_raw_tokens": 729,
+      "compiled_tokens": 228,
+      "reduction_vs_registry_pct": 97.3,
+      "reduction_vs_selected_pct": 68.7,
+      "live_raw": null,
+      "live_hyperion": null
+    },
+    {
+      "id": "unseen_04",
+      "split": "unseen",
+      "prompt": "Drop a quick memo in my markdown folder about Friday's release",
+      "expected_tools": [
+        "notes_create",
+        "fs_write_file"
+      ],
+      "selected_tools": [
+        "notes_create",
+        "notes_search",
+        "notes_read"
+      ],
+      "router_hit": true,
+      "hit_rank": 1,
+      "registry_raw_tokens": 8407,
+      "selected_raw_tokens": 567,
+      "compiled_tokens": 235,
+      "reduction_vs_registry_pct": 97.2,
+      "reduction_vs_selected_pct": 58.6,
+      "live_raw": null,
+      "live_hyperion": null
+    },
+    {
+      "id": "unseen_05",
+      "split": "unseen",
+      "prompt": "Wipe the old build artifacts using the terminal",
+      "expected_tools": [
+        "shell_exec",
+        "fs_delete_file"
+      ],
+      "selected_tools": [
+        "shell_exec",
+        "fs_delete_file",
+        "calendar_delete_event"
+      ],
+      "router_hit": true,
+      "hit_rank": 1,
+      "registry_raw_tokens": 8407,
+      "selected_raw_tokens": 663,
+      "compiled_tokens": 226,
+      "reduction_vs_registry_pct": 97.3,
+      "reduction_vs_selected_pct": 65.9,
+      "live_raw": null,
+      "live_hyperion": null
+    }
+  ]
+}
