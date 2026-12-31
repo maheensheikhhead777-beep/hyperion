@@ -1,0 +1,20 @@
+name: Point v1.0.0 tag at clean main
+
+on: workflow_dispatch
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Update tag, remove workflow and temp branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api -X PATCH repos/maheensheikhhead777-beep/hyperion/git/refs/tags/v1.0.0 -f sha=89baa32df8a87df4d6cf5c709cb20a02806a691c -F force=true
+          sha=$(gh api 'repos/maheensheikhhead777-beep/hyperion/contents/.github/workflows/fix-tag.yml?ref=main' --jq .sha)
+          gh api -X DELETE repos/maheensheikhhead777-beep/hyperion/contents/.github/workflows/fix-tag.yml -f message="Remove temporary tag workflow" -f sha="$sha" -f branch=main
+          gh api -X DELETE repos/maheensheikhhead777-beep/hyperion/git/refs/heads/tmp-tag-fix
